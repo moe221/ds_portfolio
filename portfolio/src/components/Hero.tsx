@@ -1,4 +1,4 @@
-import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowRight, Download, Github, Linkedin, Mail } from 'lucide-react';
 
 const Hero = () => {
   return (
@@ -29,7 +29,7 @@ const Hero = () => {
                 <Linkedin size={24} />
               </a>
               <a
-                href="https://github.com/mohamed-abuhalala"
+                href="https://github.com/moe221"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-neutral-600 hover:text-accent-700 transition-colors"
@@ -58,27 +58,29 @@ const Hero = () => {
               </p>
               <span className="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 bg-white border border-neutral-200 rounded-full text-sm font-medium text-neutral-700 shadow-sm">
                 <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-                Open for new projects
+                Open to senior data science roles
               </span>
             </div>
 
             <p className="text-base md:text-lg text-neutral-600 max-w-2xl">
-              I build machine learning systems for mobile growth and user retention. My work has supported teams at global brands like <strong>HBO</strong>, <strong>Adobe</strong>, and <strong>LEGO</strong>.
+              I’m Moe, a data scientist based in Berlin. I build machine learning systems and design experiments for mobile growth. At Phiture, my work includes Apple Ads bidding, marketing incrementality, and user retention analysis.
             </p>
 
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-4">
               <a
-                href="#contact"
+                href="#projects"
                 className="relative z-10 group inline-flex items-center gap-2 px-6 py-3 bg-accent-700 text-white font-medium rounded-lg hover:bg-accent-800 transition-all"
               >
-                Book a Call
+                View selected work
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </a>
               <a
-                href="#projects"
+                href="/CV-Moe-Abuhalala-DataScientist.pdf"
+                download
                 className="relative z-10 inline-flex items-center gap-2 px-6 py-3 bg-white text-accent-700 font-medium rounded-lg border border-accent-700 hover:bg-accent-50 transition-all"
               >
-                View Projects
+                <Download size={18} />
+                Download CV
               </a>
             </div>
           </div>

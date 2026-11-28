@@ -1,5 +1,5 @@
 import { ProjectDetails } from '../components/ProjectModal';
-import { DollarSign, TrendingUp, Clock, Target, MapPin, Building, Thermometer, Database, Film, Eye, Percent, GraduationCap, Zap, Layers, Briefcase, FileText, Code2, Gamepad2 } from 'lucide-react';
+import { TrendingUp, Clock, Target, MapPin, Building, Thermometer, Database, Film, Percent, GraduationCap, Zap, Layers, Briefcase, FileText } from 'lucide-react';
 
 /**
  * Detailed project data for modal views.
@@ -9,10 +9,10 @@ export const projectDetails: Record<string, ProjectDetails> = {
   'catchbase': {
     id: 'catchbase',
     title: 'Catchbase',
-    subtitle: 'AI-Powered Apple Ads Optimization with Reinforcement Learning',
+    subtitle: 'Reinforcement learning for Apple Ads bidding',
     category: 'Reinforcement Learning',
     period: '2022 - Present',
-    client: 'Adobe, TripAdvisor, Pinger, onX & more',
+    client: 'Phiture',
     tags: [
       'Reinforcement Learning',
       'PPO',
@@ -25,29 +25,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
       'FastAPI',
       'Docker',
     ],
-    summary: `Catchbase is an Apple Search Ads optimization platform I built at Phiture. It uses reinforcement learning to automatically manage bidding across thousands of keywords, trained in a custom simulation environment I developed. The system manages over $500K in monthly ad spend for clients including Adobe and TripAdvisor.`,
-    metrics: [
-      {
-        label: 'Monthly Ad Spend',
-        value: '$500K+',
-        icon: DollarSign,
-      },
-      {
-        label: 'CPI Reduction',
-        value: '-23%',
-        icon: TrendingUp,
-      },
-      {
-        label: 'Decisions/Day',
-        value: '10K+',
-        icon: Clock,
-      },
-      {
-        label: 'Active Campaigns',
-        value: '200+',
-        icon: Target,
-      },
-    ],
+    summary: `Catchbase automates bidding for Apple Ads campaigns. At Phiture, I worked on its reinforcement learning bidding system and the simulation environment used to train it. This case study covers the simulation, reward design, and deployment to live campaigns.`,
     techStack: [
       {
         category: 'Reinforcement Learning',
@@ -68,17 +46,23 @@ export const projectDetails: Record<string, ProjectDetails> = {
     ],
     sections: [
       {
-        title: 'Why Reinforcement Learning?',
+        title: 'The Problem',
         content: `
-          <p>Apple Search Ads optimization is a sequential decision-making problem under uncertainty. You're adjusting bids across thousands of keywords daily, each with different competitive dynamics, and there's no ground truth for what the "optimal" bid should be.</p>
-          <p class="mt-4">Rule-based systems hit a ceiling quickly. Supervised learning doesn't fit because there's no label. RL made sense: instead of predicting outcomes, the agent learns a policy that improves based on actual results.</p>
+          <p>Apple Ads bidding is a sequential decision problem under uncertainty. Bids change across many keywords every day. Each keyword has its own competition, and there is no label for the correct bid.</p>
+          <p class="mt-4">Reinforcement learning fits this setting. The agent learns a bidding policy from the results of its own decisions.</p>
+        `,
+      },
+      {
+        title: 'My Contribution',
+        content: `
+          <p>I worked on two parts of Catchbase: the reinforcement learning bidding system and the simulation environment used to train it. Most of my time went into the simulation and the reward design.</p>
         `,
       },
       {
         title: 'Building the Simulation',
         content: `
-          <p>You can't train RL agents on live campaigns - it's too slow and too risky. So I built a Gym-compatible simulation that models Apple Ads auction dynamics: bidding mechanics, keyword-level metrics, budget constraints, and competitor behavior.</p>
-          <p class="mt-4">This was the hardest part of the project. The simulation needed enough realism for policies to transfer to production, but had to run fast enough to train millions of episodes. I added curriculum learning so the agent progresses from simple to complex scenarios.</p>
+          <p>Training directly on live campaigns would be slow, and exploration would spend client budget. So the agent is trained in a simulation first. The simulation is Gym-compatible and models Apple Ads auction dynamics: bidding mechanics, keyword-level metrics, budget constraints, and competitor behavior.</p>
+          <p class="mt-4">The simulation had to be realistic enough for the trained policies to work on live campaigns. It also had to run fast enough for many training episodes. Curriculum learning moves the agent from simple scenarios to more complex ones.</p>
         `,
         media: [
           {
@@ -92,15 +76,16 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         title: 'State & Reward Design',
         content: `
-          <p>The observation space went through many iterations. The agent needs enough information to make good decisions, but too many features slows learning. The final design includes keyword performance signals, historical trends, and campaign-level context with careful normalization to prevent training instabilities.</p>
-          <p class="mt-4">The reward function was equally challenging. The agent needs to balance volume (installs) against efficiency (CPI), explore new strategies without wasting budget, and avoid getting stuck in local optima. Small changes in reward shaping cause large behavioral shifts, so this required extensive experimentation.</p>
+          <p>The observation space went through many iterations. More features give the agent more information, but they also slow learning. The final design includes keyword performance signals, historical trends, and campaign-level context. The inputs are normalized to avoid unstable training.</p>
+          <p class="mt-4">The reward function balances volume (installs) against efficiency (CPI). It also has to let the agent explore new strategies without wasting budget, and keep it from getting stuck in local optima. Small changes in reward shaping caused large changes in the agent's behavior, so the reward design took many experiments.</p>
         `,
       },
       {
-        title: 'Results',
+        title: 'Evaluation and Deployment',
         content: `
-          <p>Compared to rule-based systems, the RL agent delivers 20-30% CPI reductions and 25-35% volume increases, with faster adaptation to market changes. The system has been running in production since 2024.</p>
-          <p class="mt-4">Clients include <strong>Adobe</strong>, <strong>TripAdvisor</strong>, <strong>Pinger</strong>, and <strong>onX</strong>. I presented this work at the 2024 ASO Conference alongside Adobe's growth team.</p>
+          <p>During training, each run is tracked by the reward per episode. After training in simulation, the system moved to live client campaigns, where it has run since 2024.</p>
+          <p class="mt-4">In a subscription app trial, seven managed campaigns recorded 13% more subscription-creation events within seven days of install at 17% lower cost per event. This compares fully mature cohorts from 3 August–2 September 2026 with 3 July–2 August 2026 using a before-and-after design.</p>
+          <p class="mt-4">I presented this work at the 2024 ASO Conference.</p>
         `,
         media: [
           {
@@ -113,18 +98,14 @@ export const projectDetails: Record<string, ProjectDetails> = {
             type: 'image',
             src: '/projects/catchbase/aso-conference-2024-presentation.jpg',
             alt: 'Presenting Catchbase at ASO Conference 2024',
-            caption: 'Presenting Catchbase at the 2024 ASO Conference alongside Adobe\'s growth team',
+            caption: 'Presenting Catchbase at the 2024 ASO Conference',
           },
         ],
       },
       {
-        title: 'Key Takeaways',
+        title: 'Limitations',
         content: `
-          <ul class="list-disc pl-6 space-y-1">
-            <li>The simulation environment matters more than the algorithm. Most of my time went into building a realistic, fast environment.</li>
-            <li>Reward shaping is where the real work happens. Small changes cause large behavioral shifts.</li>
-            <li>Production RL needs guardrails. Spending limits and anomaly detection are essential.</li>
-          </ul>
+          <p>The quality of the trained policy depends on how closely the simulation matches live auctions. Where the two differ, the agent can behave differently on live campaigns. Simulation reward alone does not establish business impact on live campaigns.</p>
         `,
       },
     ],
@@ -151,7 +132,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
       'GIS',
       'Data Visualization',
     ],
-    summary: `A deeply personal project where I collaborated with my sister, a political scientist, to support USAID's disaster preparedness initiative. Nearly a year after Storm Daniel devastated Eastern Libya in September 2023, we conducted a retrospective analysis to assess the damage, evaluate disaster readiness, and develop policy recommendations to prevent and mitigate future catastrophes. I led the geospatial and climate analysis using satellite imagery and municipal data, while my sister conducted policy research, stakeholder interviews, and authored the final report.`,
+    summary: `I worked with my sister, a political scientist, on an assessment of the damage caused by Storm Daniel in eastern Libya. I handled the geospatial and climate analysis. She led the policy research and stakeholder interviews.`,
     metrics: [
       {
         label: 'Municipalities Analyzed',
@@ -194,18 +175,22 @@ export const projectDetails: Record<string, ProjectDetails> = {
     ],
     sections: [
       {
-        title: 'Why This Project Matters to Me',
+        title: 'Background',
         content: `
-          <p>I am from Libya, and when Storm Daniel struck Eastern Libya in September 2023, it hit close to home. The city of Derna was devastated: two dams collapsed, sending walls of water through the city and claiming thousands of lives.</p>
-          <p class="mt-4">Nearly a year later, when the opportunity arose to contribute to USAID's disaster preparedness initiative, I knew I had to be involved. The goal was not just to document the damage, but to analyze what went wrong, assess readiness gaps, and develop policy recommendations to prevent future tragedies.</p>
-          <p class="mt-4">I collaborated with my sister, <strong>a political scientist</strong>, combining our complementary skills. I led the <strong>data analysis and geospatial mapping</strong>, while she conducted <strong>policy research, field interviews, and coordination</strong> with local stakeholders.</p>
-          <p class="mt-4">Working together on something meaningful for our home country made this one of the most rewarding projects of my career.</p>
+          <p>I am from Libya. Storm Daniel struck eastern Libya in September 2023. In the city of Derna, two dams collapsed and the flood killed thousands of people.</p>
+          <p class="mt-4">About a year later, we ran a retrospective analysis for USAID's disaster preparedness initiative. The aim was to document the damage, assess gaps in disaster readiness, and support policy recommendations for future disasters.</p>
+        `,
+      },
+      {
+        title: 'My Contribution',
+        content: `
+          <p>I handled the <strong>data analysis and geospatial mapping</strong>, using satellite imagery and municipal data. My sister led the <strong>policy research, field interviews, and coordination</strong> with local stakeholders, and wrote the final report.</p>
         `,
       },
       {
         title: 'Infrastructure Damage Assessment',
         content: `
-          <p>Using <strong>Copernicus Emergency Management Service</strong> satellite data combined with OpenStreetMap infrastructure layers, I assessed the damage across five municipalities:</p>
+          <p>I combined <strong>Copernicus Emergency Management Service</strong> satellite data with OpenStreetMap infrastructure layers to assess road damage in each municipality:</p>
           <div class="mt-4 overflow-x-auto">
             <table class="min-w-full border border-neutral-200 rounded-lg overflow-hidden">
               <thead class="bg-neutral-100">
@@ -253,7 +238,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
         title: 'Building Damage Classification',
         content: `
           <p>I classified building damage in Derna at the <strong>Mahallah (neighborhood) level</strong>, categorizing structures as <strong>Damaged</strong> or <strong>Destroyed</strong> based on satellite assessment data from Copernicus EMS.</p>
-          <p class="mt-4">The Al-Jubailah and Al-Bilad neighborhoods bore the brunt of the destruction, with over <strong>2,100 buildings</strong> affected in these two areas alone.</p>
+          <p class="mt-4">The Al-Jubailah and Al-Bilad neighborhoods had the most damage, with over <strong>2,100 buildings</strong> affected in these two areas.</p>
         `,
         media: [
           {
@@ -271,16 +256,16 @@ export const projectDetails: Record<string, ProjectDetails> = {
           <ul class="list-disc pl-6 mt-4 space-y-2">
             <li><strong>Precipitation increased 17-22%</strong> across all affected municipalities compared to the baseline period</li>
             <li><strong>Winter temperatures rose 0.2-0.6°C</strong>, while summers showed slight cooling</li>
-            <li>Despite lower average temperatures, <strong>extreme heat days increased significantly</strong>, revealing a complex climate signal</li>
+            <li>Average summer temperatures fell slightly, but <strong>the number of extreme heat days increased</strong></li>
             <li><strong>Vegetation health (NDVI) improved 10%</strong>, likely due to increased rainfall</li>
           </ul>
-          <p class="mt-4">This climate context was crucial for the policy recommendations, highlighting the need for improved infrastructure to handle increasingly variable precipitation patterns.</p>
+          <p class="mt-4">This context informed the policy recommendations on infrastructure that can handle more variable precipitation.</p>
         `,
       },
       {
         title: 'Interactive Dashboards',
         content: `
-          <p>I built interactive dashboards to make the data accessible to USAID and local stakeholders, enabling them to explore population distribution, infrastructure conditions, and damage assessments at multiple administrative levels.</p>
+          <p>I built interactive dashboards for USAID and local stakeholders. They show population distribution, infrastructure conditions, and damage assessments at several administrative levels.</p>
         `,
         media: [
           {
@@ -298,28 +283,26 @@ export const projectDetails: Record<string, ProjectDetails> = {
         ],
       },
       {
-        title: 'Data Challenges & Solutions',
+        title: 'Data Limitations',
         content: `
-          <p>Working with Libyan data presented unique challenges that required creative solutions:</p>
+          <p>The available data for Libya has gaps, and these limit the precision of the results:</p>
           <ul class="list-disc pl-6 mt-4 space-y-2">
-            <li><strong>No recent census:</strong> Libya's last official census was in 2006. I combined OCHA estimates with historical data to create the most accurate population picture possible.</li>
-            <li><strong>Inconsistent boundaries:</strong> No standardized administrative boundaries exist at the Mahallah level. I worked with field data from USAID agents to construct accurate mappings.</li>
-            <li><strong>Fragmented infrastructure data:</strong> I relied heavily on OpenStreetMap contributions, validating against satellite imagery where possible.</li>
+            <li><strong>No recent census:</strong> Libya's last official census was in 2006. I combined OCHA estimates with historical data to estimate population.</li>
+            <li><strong>Inconsistent boundaries:</strong> No standardized administrative boundaries exist at the Mahallah level. I used field data from USAID agents to build the mappings.</li>
+            <li><strong>Fragmented infrastructure data:</strong> I relied on OpenStreetMap contributions and checked them against satellite imagery where possible.</li>
           </ul>
-          <p class="mt-4">These challenges reinforced the importance of documenting data lineage and being transparent about limitations, skills that apply to any data science work.</p>
         `,
       },
       {
-        title: 'Impact & Recommendations',
+        title: 'Recommendations',
         content: `
-          <p>The analysis informed policy recommendations in the final USAID report, including:</p>
+          <p>The analysis supported these policy recommendations in the final USAID report:</p>
           <ol class="list-decimal pl-6 mt-4 space-y-2">
             <li><strong>Standardize administrative boundaries</strong> through a central authority to enable better coordination</li>
             <li><strong>Invest in remote sensing</strong> to overcome ground-based data collection challenges</li>
             <li><strong>Strengthen local data collection</strong> through training and standardized tools</li>
             <li><strong>Promote open data initiatives</strong> to improve transparency and accessibility</li>
           </ol>
-          <p class="mt-4">This project demonstrated how data science can directly support humanitarian response and policy-making. This is exactly the kind of meaningful impact I want my work to have.</p>
         `,
       },
     ],
@@ -331,7 +314,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
   'berlin-apartment-predictor': {
     id: 'berlin-apartment-predictor',
     title: 'Berlin Apartment Rental Price Predictor',
-    subtitle: 'ML-Powered Rental Price Prediction System',
+    subtitle: 'Rental price prediction for Berlin',
     category: 'Regression',
     period: '2020',
     tags: [
@@ -345,7 +328,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
       'Real Estate',
       'Data Visualization',
     ],
-    summary: `A rental price prediction tool for the Berlin market. I used 300,000+ listings scraped from Immobilienscout24 (2018-2020) to train a Random Forest regressor. The final model explains 87% of the variance in rental prices (R² = 0.87) with a mean absolute error of €167. The project covers the full ML workflow from data collection and cleaning to model building and deployment.`,
+    summary: `A rental price prediction tool for the Berlin market. I used 300,000+ listings scraped from Immobilienscout24 (2018-2020) to train a Random Forest regressor. The final model explains 87% of the variance in rental prices (R² = 0.87) with a mean absolute error of €167. The project covers data cleaning, feature engineering, model comparison, and a Streamlit app.`,
     metrics: [
       {
         label: 'R² Score',
@@ -390,7 +373,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         title: 'Project Overview',
         content: `
-          <p>Berlin's rental market is tricky to navigate. Prices swing wildly depending on district, apartment type, and amenities. I wanted to build something practical: a tool that predicts rental prices based on apartment features.</p>
+          <p>Rents in Berlin vary a lot by district, apartment type, and amenities. I built a tool that predicts the rent of an apartment from its features.</p>
         `,
         media: [
           {
@@ -404,7 +387,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         title: 'Data Cleaning',
         content: `
-          <p>The raw data was messy. Here's what I did:</p>
+          <p>The raw data needed several cleaning steps:</p>
           <ul class="list-disc pl-6 mt-4 space-y-2">
             <li><strong>Filtered to Berlin:</strong> The original dataset covered all of Germany. I kept only Berlin listings.</li>
             <li><strong>Removed duplicates:</strong> Apartments get re-listed constantly. I deduplicated based on address and features.</li>
@@ -417,7 +400,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         title: 'Exploratory Data Analysis',
         content: `
-          <p>The EDA surfaced some clear patterns:</p>
+          <p>Main patterns from the EDA:</p>
           <div class="mt-4 overflow-x-auto">
             <table class="min-w-full border border-neutral-200 rounded-lg overflow-hidden">
               <thead class="bg-neutral-100">
@@ -431,7 +414,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
                 <tr>
                   <td class="px-4 py-3 text-sm font-medium text-neutral-900">Living Space (m²)</td>
                   <td class="px-4 py-3 text-sm text-green-600 font-semibold">+0.82</td>
-                  <td class="px-4 py-3 text-sm text-neutral-600">Strongest predictor by far</td>
+                  <td class="px-4 py-3 text-sm text-neutral-600">Strongest predictor</td>
                 </tr>
                 <tr>
                   <td class="px-4 py-3 text-sm font-medium text-neutral-900">Location (District)</td>
@@ -516,7 +499,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
         content: `
           <p>Before modeling, I checked for multicollinearity using VIF (Variance Inflation Factor):</p>
           <ul class="list-disc pl-6 mt-4 space-y-2">
-            <li><strong>Dropped noRooms:</strong> High VIF with livingSpace. They're obviously correlated.</li>
+            <li><strong>Dropped noRooms:</strong> High VIF with livingSpace, since the two are strongly correlated.</li>
             <li><strong>Dropped utilitiesPrice, geo_plz:</strong> Redundant or potentially leaky.</li>
             <li><strong>Kept district dummies:</strong> Used Mitte as reference category.</li>
           </ul>
@@ -534,13 +517,13 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         title: 'Streamlit App',
         content: `
-          <p>I built a simple Streamlit app so anyone can use the model:</p>
+          <p>I built a Streamlit app so people can use the model without code:</p>
           <ul class="list-disc pl-6 mt-4 space-y-2">
             <li>Select district, size, rooms, building age, amenities</li>
-            <li>Get predicted rent instantly</li>
+            <li>Get the predicted rent</li>
             <li>See price per m² for comparison</li>
           </ul>
-          <p class="mt-4">The app loads the pickled model and scaler, runs the input through the same preprocessing pipeline, and returns predictions in milliseconds.</p>
+          <p class="mt-4">The app loads the pickled model and scaler, runs the input through the same preprocessing pipeline, and returns a predicted rent.</p>
         `,
         media: [
           {
@@ -552,13 +535,12 @@ export const projectDetails: Record<string, ProjectDetails> = {
         ],
       },
       {
-        title: 'What I Learned',
+        title: 'Notes',
         content: `
           <ol class="list-decimal pl-6 mt-4 space-y-2">
-            <li><strong>Data prep > model tuning:</strong> Cleaning and feature engineering moved the needle more than algorithm selection.</li>
-            <li><strong>Domain knowledge matters:</strong> Knowing Berlin's market helped me engineer useful features and sanity-check results.</li>
-            <li><strong>Simple works:</strong> Random Forest beat linear models, but not by much. Rental prices are surprisingly predictable.</li>
-            <li><strong>Ship it:</strong> The Streamlit app made this useful instead of just another notebook.</li>
+            <li><strong>Model choice had a small effect:</strong> Random Forest reached R² 0.87, against 0.85 for both linear models.</li>
+            <li><strong>Local knowledge helped:</strong> Knowing Berlin's market helped me choose features and check whether results made sense.</li>
+            <li><strong>Usable output:</strong> The Streamlit app lets people get an estimate without running a notebook.</li>
           </ol>
         `,
       },
@@ -571,7 +553,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
   'hollywood-frame-by-frame': {
     id: 'hollywood-frame-by-frame',
     title: 'Hollywood Frame by Frame',
-    subtitle: 'Analyzing Gender & Race Representation in Cinema with Deep Learning',
+    subtitle: 'Estimating gender and race representation in film frames with deep learning',
     category: 'Deep Learning',
     period: '2021',
     tags: [
@@ -585,7 +567,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
       'Streamlit',
       'Web Scraping',
     ],
-    summary: `A deep learning pipeline that quantifies on-screen representation in Hollywood films. The system scrapes frames from 200+ movies, detects faces using MTCNN, and classifies each face by gender and race using fine-tuned DeepFace models. The project was featured by Le Wagon and Career Karma as an example of "Data for Good" work.`,
+    summary: `A team project from the Le Wagon data science bootcamp in 2021. The pipeline collects frames from 200+ Hollywood films, detects faces with MTCNN, and assigns each face a gender label and a race label with DeepFace models fine-tuned on FairFace. The labels are model estimates based on appearance. They do not record how the people on screen identify.`,
     metrics: [
       {
         label: 'Movies Analyzed',
@@ -593,18 +575,8 @@ export const projectDetails: Record<string, ProjectDetails> = {
         icon: Film,
       },
       {
-        label: 'Male Screen Time',
-        value: '84%',
-        icon: Eye,
-      },
-      {
-        label: 'Female Screen Time',
-        value: '16%',
-        icon: Percent,
-      },
-      {
-        label: 'Training Images',
-        value: '200K',
+        label: 'FairFace Images',
+        value: '~200K',
         icon: Database,
       },
     ],
@@ -630,8 +602,8 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         title: 'The Problem',
         content: `
-          <p>Discussions about representation in Hollywood often rely on anecdotal evidence or manual analysis of a handful of films. I wanted to answer a simple question with data: <strong>Who actually gets screen time?</strong></p>
-          <p class="mt-4">I conceived this project idea and led the team during the Le Wagon Data Science bootcamp (2021). As project lead, I designed the pipeline architecture, implemented the face detection system, and trained the classification models.</p>
+          <p>Discussions about representation in Hollywood often rely on anecdotes or manual analysis of a few films. The project asked how often faces labeled as men or women, and faces with different race labels, appear in sampled frames across many films.</p>
+          <p class="mt-4">I proposed the project and led the team during the Le Wagon Data Science bootcamp (2021). I designed the pipeline, implemented the face detection, and trained the classification models.</p>
         `,
       },
       {
@@ -649,31 +621,21 @@ export const projectDetails: Record<string, ProjectDetails> = {
         ],
       },
       {
-        title: 'Featured In',
-        content: `
-          <p>This project was recognized as an example of using data science for social good:</p>
-          <ul class="list-disc pl-6 mt-4 space-y-2">
-            <li><a href="https://www.lewagon.com/how-it-works" target="_blank" class="text-blue-600 hover:underline font-medium">Le Wagon</a> - Featured on the official Le Wagon website as a standout bootcamp project</li>
-            <li><a href="https://careerkarma.com/blog/data-science-projects-le-wagon-bootcamp/" target="_blank" class="text-blue-600 hover:underline font-medium">Career Karma</a> - Highlighted in "Data Science Projects You Can Build at Le Wagon Bootcamp" as a Data for Good project</li>
-          </ul>
-        `,
-      },
-      {
         title: 'Pipeline Architecture',
         content: `
           <p>The system processes movies through four stages:</p>
           <ol class="list-decimal pl-6 mt-4 space-y-2">
             <li><strong>Frame Extraction:</strong> A multi-threaded scraper extracts frames at configurable intervals from movie-screencaps.com. Each movie yields 500-2000 frames depending on runtime.</li>
             <li><strong>Face Detection:</strong> MTCNN detects faces with a 97% confidence threshold. Each face is cropped to 224x224 pixels and stored in GCP.</li>
-            <li><strong>Classification:</strong> DeepFace models classify each face by gender (Man/Woman) and race (6 categories). The models were fine-tuned on the FairFace dataset.</li>
-            <li><strong>Statistics:</strong> Per-movie statistics are computed: gender ratios, racial distribution, frame-by-frame timelines, and "only men" vs "only women" scene counts.</li>
+            <li><strong>Classification:</strong> DeepFace models assign each face a predicted gender label (Man/Woman) and one of six race labels. The models were fine-tuned on the FairFace dataset.</li>
+            <li><strong>Statistics:</strong> Per-movie statistics are computed from the labels: gender label shares, race label shares, frame-by-frame timelines, and counts of frames where all detected faces have the same gender label.</li>
           </ol>
         `,
       },
       {
         title: 'Face Detection',
         content: `
-          <p>MTCNN (Multi-task Cascaded Convolutional Networks) proved ideal for movie frames where faces appear at various angles, sizes, and lighting conditions. Key implementation choices:</p>
+          <p>MTCNN (Multi-task Cascaded Convolutional Networks) handles movie frames where faces appear at different angles, sizes, and lighting conditions. Implementation choices:</p>
           <ul class="list-disc pl-6 mt-4 space-y-2">
             <li><strong>High confidence threshold (97%):</strong> Reduces false positives from background objects or partial faces</li>
             <li><strong>Minimum face size of 30px:</strong> Filters out crowd scenes where individual classification would be unreliable</li>
@@ -689,40 +651,32 @@ export const projectDetails: Record<string, ProjectDetails> = {
             <li><strong>Gender:</strong> Man, Woman</li>
             <li><strong>Race:</strong> Asian, Black, Indian, Latino/Hispanic, Middle Eastern, White</li>
           </ul>
-          <p class="mt-4">This balanced training data was critical for avoiding the common bias where models trained on predominantly white faces perform poorly on underrepresented groups.</p>
+          <p class="mt-4">Balanced training data reduces the risk that the model performs worse on groups that are underrepresented in other face datasets.</p>
         `,
       },
       {
         title: 'Results',
         content: `
-          <p>Analysis of 200+ Hollywood films revealed stark disparities:</p>
+          <p>Share of sampled frames from 200+ films, grouped by the gender labels of the faces detected in each frame:</p>
           <div class="mt-4 overflow-x-auto">
             <table class="min-w-full border border-neutral-200 rounded-lg overflow-hidden">
               <thead class="bg-neutral-100">
                 <tr>
-                  <th class="px-4 py-3 text-left text-sm font-semibold text-neutral-900">Metric</th>
-                  <th class="px-4 py-3 text-left text-sm font-semibold text-neutral-900">Value</th>
+                  <th class="px-4 py-3 text-left text-sm font-semibold text-neutral-900">Frame group</th>
+                  <th class="px-4 py-3 text-left text-sm font-semibold text-neutral-900">Share of frames</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-neutral-200">
                 <tr>
-                  <td class="px-4 py-3 text-sm text-neutral-700">Average male screen time</td>
-                  <td class="px-4 py-3 text-sm font-semibold text-blue-600">84%</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-3 text-sm text-neutral-700">Average female screen time</td>
-                  <td class="px-4 py-3 text-sm font-semibold text-orange-600">16%</td>
-                </tr>
-                <tr>
-                  <td class="px-4 py-3 text-sm text-neutral-700">Frames with only men</td>
+                  <td class="px-4 py-3 text-sm text-neutral-700">All faces labeled as men</td>
                   <td class="px-4 py-3 text-sm text-neutral-600">61.7%</td>
                 </tr>
                 <tr>
-                  <td class="px-4 py-3 text-sm text-neutral-700">Frames with only women</td>
+                  <td class="px-4 py-3 text-sm text-neutral-700">All faces labeled as women</td>
                   <td class="px-4 py-3 text-sm text-neutral-600">10.1%</td>
                 </tr>
                 <tr>
-                  <td class="px-4 py-3 text-sm text-neutral-700">Frames with both</td>
+                  <td class="px-4 py-3 text-sm text-neutral-700">Both labels present</td>
                   <td class="px-4 py-3 text-sm text-neutral-600">28.2%</td>
                 </tr>
               </tbody>
@@ -733,19 +687,29 @@ export const projectDetails: Record<string, ProjectDetails> = {
           {
             type: 'image',
             src: '/projects/diversity-cinema/dashboard.png',
-            alt: 'Dashboard showing gender distribution',
-            caption: 'Interactive Streamlit dashboard showing gender distribution across a film',
+            alt: 'Dashboard showing predicted gender labels',
+            caption: 'Streamlit dashboard showing predicted gender labels across a film',
           },
         ],
       },
       {
-        title: 'Lessons Learned',
+        title: 'Limitations',
+        content: `
+          <ul class="list-disc pl-6 mt-4 space-y-2">
+            <li>The gender and race labels are model predictions from face appearance. They can be wrong, and they do not show how actors identify.</li>
+            <li>The counts come from sampled frames. They are not a measure of screen time.</li>
+            <li>Faces smaller than 30 pixels are skipped, so small faces in crowd scenes are not counted.</li>
+          </ul>
+        `,
+      },
+      {
+        title: 'Notes',
         content: `
           <ol class="list-decimal pl-6 mt-4 space-y-2">
-            <li><strong>Confidence thresholds matter:</strong> Setting MTCNN to 97% eliminated most false positives without losing too many real faces.</li>
-            <li><strong>Balanced training data is essential:</strong> FairFace's diverse dataset was critical for accurate cross-racial classification.</li>
-            <li><strong>Web scraping at scale is tricky:</strong> Rate limiting, rotating user agents, and error handling were as important as the ML.</li>
-            <li><strong>Leading a team sharpens communication:</strong> Coordinating code, data pipelines, and deployment across teammates taught me how to break down complex problems and delegate effectively.</li>
+            <li><strong>Confidence threshold:</strong> Setting MTCNN to 97% removed most false positives without losing too many faces.</li>
+            <li><strong>Balanced training data:</strong> FairFace's balanced dataset was used to reduce classification bias across groups.</li>
+            <li><strong>Web scraping:</strong> Rate limiting, rotating user agents, and error handling took as much work as the modeling.</li>
+            <li><strong>Team lead:</strong> I coordinated code, data pipelines, and deployment across the team.</li>
           </ol>
         `,
       },
@@ -758,7 +722,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
   'temperature-based-retention-time': {
     id: 'temperature-based-retention-time',
     title: 'Temperature-based Retention Time',
-    subtitle: 'Bachelor Thesis: Novel Method for Wastewater Retention Time Estimation',
+    subtitle: 'Bachelor’s thesis: estimating wastewater retention time from temperature data',
     category: 'Time Series',
     period: '2019 - 2020',
     client: 'TU Berlin',
@@ -772,11 +736,11 @@ export const projectDetails: Record<string, ProjectDetails> = {
       'Sensor Data',
       'Algorithm Development',
     ],
-    summary: `My bachelor thesis at TU Berlin, graded 1.0 (equivalent to 4.0 GPA). I developed a novel algorithm to estimate wastewater retention time in pressure pipes using only temperature sensors, eliminating the need for expensive flow meters. The method achieved R² of 0.97 on lab data and 0.75 on real-world field data, with RMSPE of 11-14%.`,
+    summary: `My bachelor’s thesis at TU Berlin, graded 1.0 on the German scale. I developed a method to estimate wastewater retention time in pressure pipes from temperature measurements. On the two datasets studied, it reached an R² of 0.97 on pilot plant data and 0.75 on field data, with RMSPE of 11% and 14%.`,
     metrics: [
       {
-        label: 'Thesis Grade',
-        value: '1.0 (4.0 GPA)',
+        label: 'Thesis Grade (German scale)',
+        value: '1.0',
         icon: GraduationCap,
       },
       {
@@ -823,14 +787,14 @@ export const projectDetails: Record<string, ProjectDetails> = {
             <li><strong>Odor problems:</strong> The "rotten egg" smell near pump stations</li>
             <li><strong>Health hazards:</strong> H₂S is toxic at high concentrations</li>
           </ul>
-          <p class="mt-4">Knowing retention times helps engineers decide where to dose chemicals or upgrade infrastructure. But measuring retention time traditionally requires expensive flow meters at every pump station.</p>
-          <p class="mt-4"><strong>My thesis proposed a cheaper alternative:</strong> use temperature sensors (which are already installed for H₂S monitoring) to infer when pumping events occur, and calculate retention time from those events.</p>
+          <p class="mt-4">Knowing retention times helps engineers decide where to dose chemicals or upgrade infrastructure. The usual way to measure retention time needs flow meters at every pump station.</p>
+          <p class="mt-4"><strong>My thesis proposed an alternative:</strong> use temperature sensors (which are already installed for H₂S monitoring) to infer when pumping events occur, and calculate retention time from those events.</p>
         `,
       },
       {
         title: 'The Approach',
         content: `
-          <p>The core insight: when a pump activates, it pushes a slug of wastewater through the pipe. This slug has a different temperature than the stagnant water in the pipe, creating a detectable temperature change at the outlet sensor.</p>
+          <p>The idea: when a pump activates, it pushes a slug of wastewater through the pipe. This slug has a different temperature than the stagnant water in the pipe, creating a detectable temperature change at the outlet sensor.</p>
           <p class="mt-4">My algorithm:</p>
           <ol class="list-decimal pl-6 mt-2 space-y-2">
             <li><strong>Smooth the signal:</strong> Apply exponential weighted moving average (EWM) to reduce noise</li>
@@ -891,7 +855,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
               </tbody>
             </table>
           </div>
-          <p class="mt-4">The method performed excellently on controlled lab data and reasonably well on noisy real-world data, where factors like weather and variable pump schedules introduced additional complexity.</p>
+          <p class="mt-4">The method fit the pilot plant data closely. It was less accurate on the field data, where weather and variable pump schedules add noise.</p>
         `,
         media: [
           {
@@ -909,16 +873,10 @@ export const projectDetails: Record<string, ProjectDetails> = {
         ],
       },
       {
-        title: 'Why This Matters',
+        title: 'Scope and Limitations',
         content: `
-          <p>This thesis demonstrated that <strong>temperature sensors can replace flow meters</strong> for retention time estimation in many scenarios, potentially saving utilities thousands of euros per monitoring station.</p>
-          <p class="mt-4">More importantly, this project sparked my interest in data science. Taking messy sensor data and building an algorithm that extracts meaningful insights showed me the power of programmatic thinking. It's what led me to pursue the Le Wagon bootcamp and eventually a career in machine learning.</p>
-        `,
-      },
-      {
-        title: 'Academic Recognition',
-        content: `
-          <p>The thesis received a grade of <strong>1.0 (equivalent to 4.0 GPA)</strong> from TU Berlin. The examining committee noted the novel methodology and thorough validation approach.</p>
+          <p>The results come from two datasets: one pilot plant and one field system in Ueckermünde. On these datasets, temperature sensors gave usable retention time estimates where flow meter data served as the reference. Other pipe systems would need their own validation.</p>
+          <p class="mt-4">This project started my interest in data science. It led me to the Le Wagon bootcamp and later to a career in machine learning.</p>
         `,
       },
     ],
@@ -987,7 +945,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         title: 'The Problem',
         content: `
-          <p>Office buildings account for up to <strong>45% of primary energy consumption</strong> in some countries, and their cooling demands are expected to increase due to climate change. Understanding and predicting power demand is critical for:</p>
+          <p>Office buildings account for up to <strong>45% of primary energy consumption</strong> in some countries, and their cooling demands are expected to increase due to climate change. Predicting power demand helps with:</p>
           <ul class="list-disc pl-6 mt-2 space-y-1">
             <li>Identifying peak demand times</li>
             <li>Optimizing energy purchasing strategies</li>
@@ -1019,12 +977,12 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         title: 'Hierarchical Clustering',
         content: `
-          <p>To understand similarities between floors, I applied <strong>hierarchical agglomerative clustering</strong> to the hourly power consumption data. The dendrogram revealed natural groupings:</p>
+          <p>To understand similarities between floors, I applied <strong>hierarchical agglomerative clustering</strong> to the hourly power consumption data. The dendrogram shows these groupings:</p>
           <ul class="list-disc pl-6 mt-2 space-y-1">
             <li>Floors with similar usage patterns (offices, labs, common areas)</li>
             <li>Outlier floors with unique consumption profiles</li>
           </ul>
-          <p class="mt-4">This clustering helped identify which floors might benefit from targeted energy-saving measures.</p>
+          <p class="mt-4">The clusters help identify floors that might benefit from targeted energy-saving measures.</p>
         `,
         media: [
           {
@@ -1044,12 +1002,12 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         title: 'SARIMA Model',
         content: `
-          <p>I chose <strong>SARIMA (Seasonal ARIMA)</strong> because the data showed clear daily and weekly seasonality. The initial model using only time series data performed poorly:</p>
+          <p>I chose <strong>SARIMA (Seasonal ARIMA)</strong> because the data showed clear daily and weekly seasonality. The first model used only the time series data:</p>
           <ul class="list-disc pl-6 mt-2 space-y-1">
             <li>RMSPE: 26%</li>
             <li>R²: 0.52</li>
           </ul>
-          <p class="mt-4">The model struggled with weekends and holidays, where power demand drops significantly. By adding <strong>external regressors</strong> for weekends and Thai national holidays, performance improved dramatically:</p>
+          <p class="mt-4">The model struggled with weekends and holidays, where power demand drops significantly. Adding <strong>external regressors</strong> for weekends and Thai national holidays improved both metrics:</p>
           <div class="mt-4 overflow-x-auto">
             <table class="min-w-full border border-neutral-200 rounded-lg overflow-hidden">
               <thead class="bg-neutral-100">
@@ -1086,14 +1044,14 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         title: 'Energy Cost Analysis',
         content: `
-          <p>As a bonus analysis, I calculated the annual electricity cost for the building and compared it across countries. Using 2021 electricity prices:</p>
+          <p>I also calculated the annual electricity cost of the building's consumption at 2021 electricity prices in four countries:</p>
           <ul class="list-disc pl-6 mt-2 space-y-1">
-            <li><strong>Thailand:</strong> ~$18,400/year (lowest)</li>
-            <li><strong>USA:</strong> ~$16,300/year</li>
-            <li><strong>Germany:</strong> ~$34,100/year (highest)</li>
-            <li><strong>UK:</strong> ~$34,700/year</li>
+            <li><strong>Thailand:</strong> ~$18,400/year</li>
+            <li><strong>USA:</strong> ~$16,300/year (lowest)</li>
+            <li><strong>Germany:</strong> ~$34,100/year</li>
+            <li><strong>UK:</strong> ~$34,700/year (highest)</li>
           </ul>
-          <p class="mt-4">This comparison highlights how location significantly impacts operational costs for similar buildings.</p>
+          <p class="mt-4">The same consumption costs about twice as much in Germany or the UK as in the USA or Thailand.</p>
         `,
         media: [
           {
@@ -1105,12 +1063,12 @@ export const projectDetails: Record<string, ProjectDetails> = {
         ],
       },
       {
-        title: 'Key Takeaways',
+        title: 'Summary',
         content: `
           <ul class="list-disc pl-6 space-y-2">
-            <li><strong>External regressors matter:</strong> Time series models can be dramatically improved by incorporating domain knowledge (weekends, holidays)</li>
-            <li><strong>Clustering reveals structure:</strong> Hierarchical clustering helped identify floor groupings that weren't obvious from raw data</li>
-            <li><strong>Context is everything:</strong> The same building would have vastly different operating costs depending on location</li>
+            <li><strong>External regressors:</strong> Weekend and holiday regressors lowered RMSPE from 26% to 12% and raised R² from 0.52 to 0.82</li>
+            <li><strong>Clustering:</strong> Hierarchical clustering grouped floors with similar hourly consumption profiles</li>
+            <li><strong>Cost:</strong> Annual cost for the same consumption ranged from about $16,300 (USA) to $34,700 (UK)</li>
           </ul>
         `,
       },
@@ -1136,7 +1094,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
       'Construction',
       'Text Processing',
     ],
-    summary: `A personal project born from my civil engineering background. During my time as a construction manager, I created a dataset of 550 construction invoices. This project uses NLP to automatically classify contractors based on work descriptions, achieving 90% accuracy with ensemble methods.`,
+    summary: `A personal project based on my civil engineering work. As a construction manager, I created a dataset of 550 construction invoices. This project classifies each invoice by contractor type from its work description. Logistic Regression had the best reported accuracy, at 90%.`,
     metrics: [
       {
         label: 'Best Accuracy',
@@ -1179,11 +1137,11 @@ export const projectDetails: Record<string, ProjectDetails> = {
     ],
     sections: [
       {
-        title: 'From Construction Site to Data Science',
+        title: 'Background',
         content: `
-          <p>Before I became a data scientist, I worked as a <strong>construction manager</strong> in Berlin. One of my responsibilities was tracking extra work orders: whenever something unexpected happened on site, a contractor would submit an invoice describing the work they did.</p>
-          <p class="mt-4">I spent hours manually categorizing these invoices by contractor type: electricians, plumbers, HVAC specialists, painters, and so on. The descriptions were messy, written in different styles, and often abbreviated. It was tedious work.</p>
-          <p class="mt-4">When I started learning NLP, I immediately thought: <strong>what if I could automate this?</strong> I still had access to a dataset I created during that job, so I decided to build a classifier that could read work descriptions and predict which type of contractor did the work.</p>
+          <p>Before I became a data scientist, I worked as a <strong>construction manager</strong> in Berlin. One of my responsibilities was tracking extra work orders. Whenever something unexpected happened on site, a contractor submitted an invoice describing the work.</p>
+          <p class="mt-4">I sorted these invoices by contractor type by hand: electricians, plumbers, HVAC specialists, painters, and others. The descriptions were written in different styles and often abbreviated.</p>
+          <p class="mt-4">When I started learning NLP, I used the dataset I had created in that job to build a classifier. It reads a work description and predicts which type of contractor did the work.</p>
         `,
       },
       {
@@ -1197,7 +1155,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
             <li><strong>building:</strong> Which building the work was performed in</li>
             <li><strong>total_manhours:</strong> Labor hours for the work</li>
           </ul>
-          <p class="mt-4">The challenge: work descriptions are messy. They contain abbreviations, technical jargon, and inconsistent formatting. For example:</p>
+          <p class="mt-4">The work descriptions contain abbreviations, technical jargon, and inconsistent formatting. For example:</p>
           <ul class="list-disc pl-6 mt-2 space-y-1 italic text-neutral-600">
             <li>"Install 3x outlets in conf room B2"</li>
             <li>"Repair leak under sink, replace p-trap"</li>
@@ -1258,7 +1216,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
               </tbody>
             </table>
           </div>
-          <p class="mt-4">Logistic Regression and Naive Bayes performed best, which makes sense: both are classic choices for text classification that work well with sparse, high-dimensional bag-of-words features.</p>
+          <p class="mt-4">Logistic Regression (90%) and Naive Bayes (89%) performed best. Both are common choices for text classification with sparse, high-dimensional bag-of-words features.</p>
         `,
         media: [
           {
@@ -1272,7 +1230,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         title: 'Insights from EDA',
         content: `
-          <p>Beyond the classification task, the exploratory analysis revealed interesting patterns:</p>
+          <p>The exploratory analysis also showed these patterns:</p>
           <ul class="list-disc pl-6 mt-2 space-y-1">
             <li><strong>Seasonal patterns:</strong> Certain contractor types had spikes in specific months</li>
             <li><strong>Cost distribution:</strong> Electricians and HVAC contractors had the highest average invoice values</li>
@@ -1290,13 +1248,12 @@ export const projectDetails: Record<string, ProjectDetails> = {
         ],
       },
       {
-        title: 'What I Learned',
+        title: 'Notes',
         content: `
           <ul class="list-disc pl-6 space-y-2">
-            <li><strong>Domain knowledge matters:</strong> Understanding construction terminology helped me clean and preprocess the data effectively</li>
-            <li><strong>Simple models can win:</strong> Bag-of-Words + Linear Regression outperformed more complex approaches</li>
-            <li><strong>Real data is messy:</strong> Unlike Kaggle datasets, my own data had inconsistencies and required significant cleaning</li>
-            <li><strong>Bridge your past to your future:</strong> This project showed me how data science could automate tedious work I used to do manually</li>
+            <li><strong>Domain knowledge:</strong> Knowing construction terminology helped me clean and preprocess the data</li>
+            <li><strong>Simple models:</strong> Bag-of-Words with Logistic Regression had the highest accuracy of the four classifiers</li>
+            <li><strong>Data cleaning:</strong> The invoices had inconsistencies and needed significant cleaning before modeling</li>
           </ul>
         `,
       },
@@ -1320,29 +1277,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
       'Game Development',
       'GUI',
     ],
-    summary: `A fully functional chess game I built from scratch to sharpen my programming skills. No tutorials, no references, just me figuring out how to implement all the rules of chess: piece movements, turn management, capture logic, and win detection. It was a great exercise in OOP design and problem-solving.`,
-    metrics: [
-      {
-        label: 'Pieces Implemented',
-        value: '6 types',
-        icon: Gamepad2,
-      },
-      {
-        label: 'Lines of Code',
-        value: '~700',
-        icon: Code2,
-      },
-      {
-        label: 'Classes',
-        value: '4',
-        icon: Layers,
-      },
-      {
-        label: 'No Tutorials',
-        value: '100%',
-        icon: Target,
-      },
-    ],
+    summary: `A two-player chess game I built in Python to practice object-oriented design. It covers movement for the six piece types, turn management, captures, and win detection.`,
     techStack: [
       {
         category: 'Language',
@@ -1375,14 +1310,14 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         title: 'Why I Built This',
         content: `
-          <p>I like playing chess, and I wanted to challenge myself with a project that would test my understanding of <strong>object-oriented programming</strong>. Building a chess game seemed perfect: it requires modeling different piece types with unique behaviors, managing game state, and handling user interaction.</p>
-          <p class="mt-4">The rule: <strong>no tutorials, no copying code</strong>. I wanted to figure it out myself, even if it took longer. The goal wasn't to build the most polished chess app; it was to strengthen my coding fundamentals.</p>
+          <p>I like playing chess, and I wanted a project that would test my understanding of <strong>object-oriented programming</strong>. A chess game requires modeling different piece types with their own behavior, managing game state, and handling user interaction.</p>
+          <p class="mt-4">The goal was to practice coding fundamentals.</p>
         `,
       },
       {
         title: 'Class Architecture',
         content: `
-          <p>The game is built around a clean inheritance hierarchy:</p>
+          <p>The game is built around an inheritance hierarchy:</p>
           <div class="mt-6 p-4 bg-neutral-50 rounded-lg border border-neutral-200">
             <div class="flex flex-col items-center gap-4">
               <!-- Turtle (Python) -->
@@ -1477,10 +1412,9 @@ export const projectDetails: Record<string, ProjectDetails> = {
         title: 'What I Learned',
         content: `
           <ul class="list-disc pl-6 space-y-2">
-            <li><strong>OOP makes complex systems manageable:</strong> Inheritance let me define common behavior once and specialize it for each piece type</li>
+            <li><strong>Inheritance:</strong> I defined common behavior once and specialized it for each piece type</li>
             <li><strong>Event-driven programming:</strong> Handling mouse clicks and updating the UI taught me about event loops and callbacks</li>
-            <li><strong>Debugging is half the work:</strong> Edge cases in chess showed me how much time debugging takes</li>
-            <li><strong>Building without tutorials builds confidence:</strong> Figuring things out myself made the knowledge stick</li>
+            <li><strong>Debugging:</strong> Edge cases in chess took a large share of the development time</li>
           </ul>
         `,
       },
@@ -1493,7 +1427,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
   'incrementality-measurement-causal-impact': {
     id: 'incrementality-measurement-causal-impact',
     title: 'Incrementality Measurement with Causal Impact',
-    subtitle: 'Bayesian Framework for Marketing Attribution When A/B Testing Fails',
+    subtitle: 'Estimating the effect of branded Apple Ads with Bayesian time-series models',
     category: 'Causal Inference',
     period: '2024',
     tags: [
@@ -1505,27 +1439,17 @@ export const projectDetails: Record<string, ProjectDetails> = {
       'A/B Testing',
       'Workshop',
     ],
-    summary: `Built a Bayesian causal inference framework to measure branded Apple Ads incrementality when A/B testing isn't possible. Led a team workshop on experimental design and p-values, now the standard approach across multiple clients.`,
+    summary: `I used Bayesian time-series models to estimate the effect of branded Apple Ads on installs. I also led a team workshop on experiment design and interpreting the results.`,
     metrics: [
       {
-        label: 'Clients Using',
-        value: 'Multiple',
-        icon: Briefcase,
-      },
-      {
-        label: 'Workshop Attendees',
-        value: 'Full Team',
-        icon: GraduationCap,
+        label: 'Model',
+        value: 'BSTS',
+        icon: TrendingUp,
       },
       {
         label: 'Control Variables',
         value: '70+',
         icon: Layers,
-      },
-      {
-        label: 'Confidence Level',
-        value: '95%',
-        icon: Target,
       },
     ],
     techStack: [
@@ -1550,8 +1474,14 @@ export const projectDetails: Record<string, ProjectDetails> = {
       {
         title: 'The Problem',
         content: `
-          <p>Clients kept asking the same question: <strong>"Are our branded Apple Search Ads driving new installs, or just capturing people who would have found us anyway?"</strong></p>
-          <p class="mt-4">The challenge is that A/B testing isn't always possible in the App Store - you can't split the store in half. Teams were either guessing, using flawed attribution models, or simply not measuring at all. I built this framework to provide a rigorous, data-driven answer using causal inference.</p>
+          <p>Clients asked the same question: <strong>"Do our branded Apple Ads drive new installs, or do they capture people who would have found the app anyway?"</strong></p>
+          <p class="mt-4">A holdout test on branded keywords is not always possible. In those cases, the effect has to be estimated from time-series data with causal inference.</p>
+        `,
+      },
+      {
+        title: 'My Contribution',
+        content: `
+          <p>I built the analysis framework in Python around Google's Causal Impact model. I also developed and led the team workshop described below.</p>
         `,
       },
       {
@@ -1563,7 +1493,7 @@ export const projectDetails: Record<string, ProjectDetails> = {
             <li><strong>Building a control series:</strong> Find metrics that correlate with your target but aren't affected by your intervention (e.g., competitor downloads)</li>
             <li><strong>Training on the pre-period:</strong> Learn the relationship between controls and target before the intervention</li>
             <li><strong>Predicting the counterfactual:</strong> Use the learned relationship to predict what would have happened post-intervention</li>
-            <li><strong>Measuring the gap:</strong> The difference between observed and predicted is your causal effect</li>
+            <li><strong>Measuring the gap:</strong> The difference between observed and predicted values is the estimated effect, if the assumptions below hold</li>
           </ol>
         `,
         media: [
@@ -1571,18 +1501,18 @@ export const projectDetails: Record<string, ProjectDetails> = {
             type: 'image',
             src: '/projects/causal-impact/workshop-counterfactual.png',
             alt: 'Counterfactual Workshop Slide',
-            caption: 'When experiments aren\'t possible, we estimate the counterfactual from time series',
+            caption: 'Workshop slide: estimating the counterfactual from time series when an experiment is not possible',
           },
         ],
       },
       {
-        title: 'Results & Interpretation',
+        title: 'Reading the Results',
         content: `
-          <p>The output shows observed vs. predicted values with 95% credible intervals. The model produces three views:</p>
+          <p>The output shows observed and predicted values with 95% credible intervals. The model produces three views:</p>
           <ul class="list-disc pl-6 mt-2 space-y-1">
-            <li><strong>Observed vs. Counterfactual:</strong> If observed is consistently above predicted post-intervention, there's a positive effect</li>
-            <li><strong>Pointwise Effect:</strong> Daily difference with confidence intervals - if they exclude zero, the effect is significant</li>
-            <li><strong>Cumulative Effect:</strong> Total incremental value attributed to the intervention</li>
+            <li><strong>Observed vs. Counterfactual:</strong> If observed values stay above the predicted values after the intervention, the model estimates a positive effect</li>
+            <li><strong>Pointwise Effect:</strong> The daily difference with credible intervals. If the interval excludes zero, the data support a nonzero effect on that day</li>
+            <li><strong>Cumulative Effect:</strong> The total estimated effect over the post-intervention period</li>
           </ul>
         `,
         media: [
@@ -1610,21 +1540,26 @@ export const projectDetails: Record<string, ProjectDetails> = {
             <div class="p-4 bg-red-50 rounded-lg border border-red-200">
               <h4 class="font-semibold text-red-800 mb-2">Poor Use Cases</h4>
               <ul class="list-disc pl-4 text-sm text-red-700 space-y-1">
-                <li>When A/B testing IS possible</li>
+                <li>When a holdout test on branded keywords is possible</li>
                 <li>Industry-wide events affect controls</li>
                 <li>Very short intervention periods</li>
                 <li>No good control series available</li>
               </ul>
             </div>
           </div>
-          <p class="mt-4"><strong>Key assumption:</strong> Controls must not be affected by your intervention, and the pre-period relationship must hold in the post-period.</p>
+          <p class="mt-4"><strong>Key assumptions:</strong> The controls are not affected by the intervention, and the pre-period relationship between controls and target holds in the post-period.</p>
         `,
       },
       {
-        title: 'Team Workshop & Impact',
+        title: 'Limitations',
         content: `
-          <p>Beyond building the framework, I recognized that its value would be limited if only I understood it. I developed and led a <strong>team-wide workshop</strong> covering experimental design fundamentals, hypothesis testing, and p-value interpretation.</p>
-          <p class="mt-4">The DS lead described it as <em>"one of the most valuable knowledge-sharing sessions."</em> The methodology is now the standard approach used across multiple client engagements for incrementality testing.</p>
+          <p>The estimate is only as reliable as the assumptions above. If a control series is affected by the campaign, or an industry-wide event changes the relationship, the estimated effect is biased. Very short post-periods also weaken the estimate. A holdout test on branded keywords gives stronger evidence where it is possible.</p>
+        `,
+      },
+      {
+        title: 'Team Workshop',
+        content: `
+          <p>I developed and led a <strong>team-wide workshop</strong> on experiment design, hypothesis testing, and p-value interpretation.</p>
         `,
         media: [
           {
@@ -1636,7 +1571,9 @@ export const projectDetails: Record<string, ProjectDetails> = {
         ],
       },
     ],
-    links: {},
+    links: {
+      github: 'https://github.com/moe221/incrementality-measurement-causal-impact',
+    },
   },
 };
 

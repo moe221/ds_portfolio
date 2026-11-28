@@ -75,11 +75,10 @@ const Contact = () => {
         <div className="relative text-center mb-12">
           <div className="decorative-pattern pattern-header"></div>
           <h2 className="relative z-10 text-4xl md:text-5xl font-bold text-neutral-900 mb-4">
-            Get in Touch
+            Get in touch
           </h2>
           <p className="relative z-10 text-lg text-neutral-600 max-w-2xl mx-auto">
-            Interested in working together? Let's schedule a call to discuss your project
-            or feel free to send me a message directly.
+            I’m open to senior data science opportunities. If my experience looks relevant to your team, email me or book a call.
           </p>
         </div>
 
@@ -121,11 +120,10 @@ const Contact = () => {
                   <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
                     <Calendar size={20} />
                   </div>
-                  <h3 className="text-xl font-semibold">Book a Call</h3>
+                  <h3 className="text-xl font-semibold">Book a 30-minute call</h3>
                 </div>
                 <p className="text-neutral-300 text-sm mb-6">
-                  Schedule a 30-minute consultation to discuss your data science needs and
-                  explore how we can work together.
+                  We can discuss the role, your team, and my experience.
                 </p>
               </div>
               <a
@@ -134,7 +132,7 @@ const Contact = () => {
                 rel="noopener noreferrer"
                 className="block w-full px-6 py-3 bg-white text-neutral-900 font-medium rounded-lg text-center hover:bg-neutral-100 transition-colors mt-auto"
               >
-                Schedule Meeting
+                Book a call
               </a>
             </div>
           </div>
@@ -199,7 +197,7 @@ const Contact = () => {
                     required
                     rows={6}
                     className="w-full px-4 py-3 bg-white border border-neutral-300 rounded-lg focus:ring-2 focus:ring-accent-700 focus:border-transparent outline-none transition-all resize-none"
-                    placeholder="Tell me about your project..."
+                    placeholder="Tell me about the role or your team."
                   />
                 </div>
 
@@ -247,7 +245,7 @@ const Contact = () => {
                 <Linkedin size={24} />
               </a>
               <a
-                href="https://github.com/mohamed-abuhalala"
+                href="https://github.com/moe221"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-neutral-600 hover:text-accent-700 transition-colors"

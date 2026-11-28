@@ -45,7 +45,7 @@ const Navigation = ({ scrolled }: NavigationProps) => {
               href="#contact"
               className="px-5 py-2.5 bg-accent-700 text-white text-sm font-medium rounded-lg hover:bg-accent-800 transition-all hover:scale-105"
             >
-              Book a Call
+              Get in touch
             </a>
           </div>
 
@@ -77,7 +77,7 @@ const Navigation = ({ scrolled }: NavigationProps) => {
               onClick={() => setMobileMenuOpen(false)}
               className="block w-full px-5 py-2.5 bg-accent-700 text-white text-sm font-medium rounded-lg text-center hover:bg-accent-800 transition-colors"
             >
-              Book a Call
+              Get in touch
             </a>
           </div>
         </div>

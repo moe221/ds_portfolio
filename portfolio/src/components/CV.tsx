@@ -68,52 +68,43 @@ const CV = () => {
       company: 'Phiture GmbH',
       location: 'Berlin, Germany',
       keywords: [
-        'Catchbase',
-        'Apple Ads',
-        'SaaS product',
-        'Adobe',
-        'LEGO',
-        'Pinger',
-        'reinforcement learning systems for Apple Ads',
-        'experiments and incrementality tests using causal inference',
+        'reinforcement learning bidding',
+        'simulation environment',
+        'incrementality studies',
+        'causal inference',
         'GCP',
         'MLflow',
         'FastAPI',
         'Docker',
-        'behavior data for HBO',
-        'identify churn drivers',
-        'multiple Looker Studio reports',
-        'reshaped user retention strategy',
-        'machine learning',
+        'user behavior data for HBO apps',
+        'Looker Studio',
         'experiment design',
       ],
       highlights: [
-        "Developed Catchbase, Phiture's proprietary Apple Ads optimization engine, now a core SaaS product used by global brands including Adobe, LEGO, and Pinger",
-        'Built and deployed reinforcement learning systems for Apple Ads campaign management',
-        'Designed and evaluated experiments and incrementality tests using causal inference for Adobe, eToro, and others',
-        'Built end-to-end ML pipelines using GCP, MLflow, FastAPI, and Docker',
+        "Worked on reinforcement learning bidding and the simulation environment for Catchbase, Phiture’s Apple Ads product. In a subscription-app trial across seven managed campaigns, subscription events increased by 13%, while cost per event fell by 17% in a before-and-after comparison.",
+        'Designed and evaluated experiments and incrementality studies using causal inference for clients including Adobe and eToro',
+        'Built ML pipelines with GCP, MLflow, FastAPI, and Docker',
         'Analyzed user behavior data for HBO apps to identify churn drivers and inform retention strategy',
-        'Created and maintained multiple Looker Studio reports for internal teams and clients',
-        'Conducted data audits across multiple clients and surfaced insights that reshaped user retention strategy',
+        'Built and maintained Looker Studio reports for internal teams and clients',
+        'Ran data audits for several clients, with findings on user retention',
         'Led workshops on machine learning and experiment design',
       ],
     },
     {
       period: 'Jul 2024 - Sep 2024',
-      title: 'Data Scientist – Disaster Risk & Climate Impact Analysis',
+      title: 'Data Scientist, Disaster Risk and Climate Impact Analysis',
       company: 'USAID',
       location: 'Freelance Project',
       keywords: [
-        'Data Scientist – Disaster Risk & Climate Impact Analysis',
-        'damage assessment analysis',
-        'following Storm Daniel',
+        'Data Scientist, Disaster Risk and Climate Impact Analysis',
+        'damage caused by Storm Daniel',
         'satellite, geospatial, and climate datasets',
-        'Co-authored and delivered a detailed policy report',
+        'policy report',
       ],
       highlights: [
-        'Conducted a comprehensive damage assessment analysis in Eastern Libya following Storm Daniel',
+        'Assessed the damage caused by Storm Daniel in eastern Libya',
         'Analyzed satellite, geospatial, and climate datasets to assess infrastructure vulnerability',
-        'Co-authored and delivered a detailed policy report with actionable recommendations to enhance disaster preparedness and infrastructure resilience',
+        'Provided the analysis for a policy report on disaster preparedness and infrastructure resilience',
       ],
     },
     {
@@ -123,14 +114,14 @@ const CV = () => {
       location: 'Berlin, Germany',
       keywords: [
         'Teaching Assistant - Data Science',
-        'A/B Testing',
+        'A/B testing',
         'TDD',
         'CI/CD',
       ],
       highlights: [
-        'Helped students practice concepts such as A/B Testing, Evaluation Metrics, TDD, CI/CD, and ML model training and validation',
-        'Reviewed teaching material and suggested improvements and changes',
-        'Assisted students with daily coding challenges and offered technical support',
+        'Helped students practice A/B testing, evaluation metrics, TDD, CI/CD, and model training and validation',
+        'Reviewed teaching material and suggested changes',
+        'Helped students with daily coding challenges',
       ],
     },
     {
@@ -145,19 +136,23 @@ const CV = () => {
         'EDIFACT',
       ],
       highlights: [
-        'Developed ETL pipelines for energy data, completely eliminating the manual reporting process',
-        "Created and maintained the team's codebase on Azure DevOps",
-        'Built custom Python modules for parsing EDIFACT text files',
+        'Developed ETL pipelines for energy data that replaced a manual reporting process',
+        "Maintained the team's codebase on Azure DevOps",
+        'Built Python modules for parsing EDIFACT text files',
       ],
     },
   ];
 
   const education = [
     {
-      period: 'Jan 2025 - Jul 2026',
+      period: 'Jan 2025 - Dec 2026',
       degree: 'MSc in Data Science',
       institution: 'University of Colorado Boulder',
       location: 'Online',
+      highlights: [
+        'Implemented an encoder–decoder Transformer in TensorFlow, including attention mechanisms.',
+        'Analyzed relationships between words and explored methods for reducing bias in word embeddings.',
+      ],
     },
     {
       period: 'Oct 2021 - Dec 2021',
@@ -169,7 +164,7 @@ const CV = () => {
         'Hollywood Frame by Frame: A Deep Dive into On-Screen Diversity',
       ],
       project: 'Hollywood Frame by Frame: A Deep Dive into On-Screen Diversity',
-      projectDescription: 'Used deep learning to analyze keyframes in over 200 Hollywood films and generated dashboards showing statistics on gender and race distribution (Final project)',
+      projectDescription: 'Final project: detected faces in frames from over 200 Hollywood films and built dashboards of model-estimated gender and race labels',
     },
     {
       period: 'Jan 2016 - Jan 2020',
@@ -179,12 +174,11 @@ const CV = () => {
       keywords: [
         'BSc in Civil Engineering',
         'Temperature-based Retention Time Prediction (Bachelor Thesis, 1,0)',
-        'Created a novel algorithm',
         'Python workshop for post-grad students',
       ],
       thesis: 'Temperature-based Retention Time Prediction (Bachelor Thesis, 1,0)',
-      thesisDescription: 'Created a novel algorithm for calculating retention times in pressure pipes using temperature time series data',
-      additional: 'Python workshop for post-grad students: Led a workshop that introduced post-grad students to Python at the faculty of civil engineering at the TU Berlin',
+      thesisDescription: 'Developed a method to estimate retention times in pressure pipes from temperature time series data',
+      additional: 'Python workshop for post-grad students: Led a workshop that introduced post-grad students to Python at the faculty of civil engineering at TU Berlin',
     },
   ];
 
@@ -206,18 +200,15 @@ const CV = () => {
         <div className="relative text-center mb-12">
           <div className="decorative-pattern pattern-header"></div>
           <h2 className="relative z-10 text-4xl md:text-5xl font-bold text-neutral-900 mb-4">
-            Curriculum Vitae
+            Experience and education
           </h2>
-          <p className="text-lg text-neutral-600 max-w-2xl mx-auto mb-8">
-            An overview of my professional journey so far. Who knows? Our next collaboration might just earn its spot here someday.
-          </p>
           <a
             href="/CV-Moe-Abuhalala-DataScientist.pdf"
             download
-            className="inline-flex items-center gap-2 px-6 py-3 bg-accent-700 text-white font-medium rounded-lg hover:bg-accent-800 transition-all"
+            className="relative z-10 inline-flex items-center gap-2 mt-4 px-6 py-3 bg-accent-700 text-white font-medium rounded-lg hover:bg-accent-800 transition-all"
           >
             <Download size={20} />
-            Download Full CV
+            Download CV
           </a>
         </div>
 
@@ -244,7 +235,7 @@ const CV = () => {
                         </p>
                       </div>
                       <span className="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 bg-white border border-neutral-200 rounded-full text-sm font-medium text-neutral-700 shadow-sm whitespace-nowrap">
-                        {(job.period.includes('Present') || job.period.includes('Jul 2026')) && (
+                        {job.period.includes('Present') && (
                           <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
                         )}
                         {job.period}
@@ -284,12 +275,22 @@ const CV = () => {
                         </p>
                       </div>
                       <span className="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 bg-white border border-neutral-200 rounded-full text-sm font-medium text-neutral-700 shadow-sm whitespace-nowrap">
-                        {(edu.period.includes('Present') || edu.period.includes('Jul 2026')) && (
-                          <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-                        )}
                         {edu.period}
                       </span>
                     </div>
+                    {edu.highlights && (
+                      <ul className="mt-4 pt-4 border-t border-neutral-100 space-y-2">
+                        {edu.highlights.map((highlight, hIndex) => (
+                          <li
+                            key={hIndex}
+                            className="text-sm text-neutral-600 flex items-start gap-2"
+                          >
+                            <span className="w-1.5 h-1.5 bg-neutral-400 rounded-full mt-2 flex-shrink-0"></span>
+                            <span>{highlight}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     {edu.project && (
                       <div className="mt-4 pt-4 border-t border-neutral-100">
                         <p className="text-sm font-medium text-neutral-900 mb-1">
