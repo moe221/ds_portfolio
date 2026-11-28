@@ -80,7 +80,6 @@ const categories: Category[] = [
           'Built a Python workflow using Bayesian time-series models to estimate how branded Apple Ads affect installs. Also led a team workshop on experiment design and interpreting the results.',
         tags: ['Causal inference', 'Bayesian time series', 'Python'],
         thumbnail: '/projects/causal-impact/results.png',
-        github: 'https://github.com/moe221/incrementality-measurement-causal-impact',
       },
     ],
   },
