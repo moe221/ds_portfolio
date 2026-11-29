@@ -71,7 +71,7 @@ const Hero = () => {
                 href="#projects"
                 className="relative z-10 group inline-flex items-center gap-2 px-6 py-3 bg-accent-700 text-white font-medium rounded-lg hover:bg-accent-800 transition-all"
               >
-                View selected work
+                View Projects
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </a>
               <a
