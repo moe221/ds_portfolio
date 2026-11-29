@@ -114,10 +114,12 @@ const categories: Category[] = [
         github: 'https://github.com/moe221/NLP_Contractor_Classification',
       },
       {
+        detailsId: 'keyword-mining-apple-ads',
         title: 'Keyword Mining for Apple Ads',
         description:
-          'Built a keyword-discovery workflow for Apple Ads using text embeddings and Google Trends data. It helps assess keyword relevance and identify candidates for campaigns.',
-        tags: ['Python', 'NLP', 'Embeddings', 'Google Trends'],
+          'Built an NLP pipeline that turns Google Trends queries into Apple Ads keywords and scores their relevancy with sentence embeddings and LLM-generated context. Search terms in the top fifth by relevancy score converted 1.8× better than those in the bottom fifth.',
+        tags: ['Python', 'NLP', 'spaCy', 'Sentence Transformers', 'Embeddings', 'LLMs'],
+        thumbnail: '/projects/keyword-mining/embedding_map.png',
       },
     ],
   },

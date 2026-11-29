@@ -1573,6 +1573,208 @@ export const projectDetails: Record<string, ProjectDetails> = {
     ],
     links: {},
   },
+  'keyword-mining-apple-ads': {
+    id: 'keyword-mining-apple-ads',
+    title: 'Keyword Mining for Apple Ads',
+    subtitle: 'Mining Apple Ads keywords from search data and scoring their relevancy with sentence embeddings and app context',
+    category: 'NLP',
+    period: '2026',
+    client: 'Phiture',
+    tags: [
+      'NLP',
+      'Sentence Embeddings',
+      'spaCy',
+      'Sentence Transformers',
+      'LLMs',
+      'Clustering',
+      'Python',
+      'BigQuery',
+    ],
+    summary: `I built an NLP pipeline in Catchbase that turns Google Trends queries into Apple Ads keywords. A relevancy model based on sentence embeddings and LLM-generated app context decides which keywords to keep. Search terms in the top fifth by relevancy score converted 1.8× better than those in the bottom fifth.`,
+    metrics: [
+      {
+        label: 'Higher tap-to-install rate, top vs bottom fifth',
+        value: '1.8×',
+        icon: TrendingUp,
+      },
+      {
+        label: 'Keyword records mined',
+        value: '661k',
+        icon: Database,
+      },
+      {
+        label: 'Installs attributed to mined keywords',
+        value: '470k',
+        icon: Target,
+      },
+      {
+        label: 'Apps / markets',
+        value: '42 / 79',
+        icon: MapPin,
+      },
+    ],
+    techStack: [
+      {
+        category: 'NLP',
+        items: ['spaCy', 'Sentence Transformers', 'all-mpnet-base-v2'],
+      },
+      {
+        category: 'Modeling',
+        items: ['scikit-learn', 'OpenAI API'],
+      },
+      {
+        category: 'Data',
+        items: ['Google Trends', 'BigQuery', 'Apple Ads API'],
+      },
+      {
+        category: 'Languages',
+        items: ['Python'],
+      },
+    ],
+    sections: [
+      {
+        title: 'The Problem',
+        content: `
+          <p>Apple Ads advertisers need a steady supply of new keywords. Each keyword has to describe what the app does and match what people type into App Store search. Finding keywords by hand is slow, and the work does not scale to dozens of apps in many markets.</p>
+          <p class="mt-4">Google Trends is a large public source of search demand. Its queries are written for a web search engine, so they are long, often phrased as questions, and many of them are about a different subject that shares a few words with the app.</p>
+          <p class="mt-4">The system therefore has to decide, for every candidate, whether the keyword is relevant to this specific app. Relevancy has three parts: the keyword has to be on the app's <strong>topic</strong>, it has to belong to the app's <strong>domain</strong>, and the person searching has to have the <strong>intent</strong> to use an app like this one. Semantic similarity to the app description measures the first part well and the other two parts poorly.</p>
+        `,
+      },
+      {
+        title: 'My Contribution',
+        content: `
+          <p>I designed and built the keyword mining pipeline in Catchbase: candidate generation, the NLP processing, the embedding-based relevancy model and the LLM checks. I also built the automations that add the selected keywords to live Apple Ads campaigns.</p>
+        `,
+      },
+      {
+        title: 'Pipeline Overview',
+        content: `
+          <p>The pipeline starts from the app's store listing. An LLM reads the name, description and genres and writes 30 seed keywords, together with two lists of context terms: one describes the app's purpose and one lists unrelated domains. The seeds go to Google Trends, which returns related search queries. The NLP step turns these queries into keyword candidates, and the embedding model scores each candidate against the app. An LLM then reviews the candidates above the score threshold. Keywords that pass every check become seeds for the next round, for up to eight rounds.</p>
+        `,
+        media: [
+          {
+            type: 'image',
+            src: '/projects/keyword-mining/pipeline.png',
+            alt: 'Keyword mining pipeline',
+            caption: 'Steps 5 and 6 decide relevancy.',
+          },
+        ],
+      },
+      {
+        title: 'From Web Queries to App Store Keywords',
+        content: `
+          <p>A web query is often a full question, while App Store searches are short phrases of one to four words. The NLP step uses spaCy to turn one into the other in four stages.</p>
+          <ol class="list-decimal pl-6 mt-4 space-y-2">
+            <li><strong>Cleaning.</strong> Regular expressions remove platform words ("app", "ios", "download", "free") and years. spaCy's part-of-speech tags then remove the opening words of a question, such as "how to" or "where can i", up to the first content word.</li>
+            <li><strong>Noun phrases and lemmas.</strong> Noun chunks from the dependency parse keep multi-word concepts such as "world food programme" together. Nouns and verbs are also added as lemmas, so "refugees" also produces "refugee".</li>
+            <li><strong>N-grams.</strong> The step adds every single word and every two-word sequence after stop words and very short words are removed. The cleaned query itself is kept when it has at most four words.</li>
+            <li><strong>Length filter.</strong> Candidates of one or two words become short-tail keywords, and candidates of three or four words become long-tail keywords. Longer candidates are dropped.</li>
+          </ol>
+          <div class="mt-4 overflow-x-auto">
+            <table class="min-w-full border border-neutral-200 rounded-lg overflow-hidden">
+              <thead class="bg-neutral-100">
+                <tr>
+                  <th class="px-4 py-3 text-left text-sm font-semibold text-neutral-900">Google query</th>
+                  <th class="px-4 py-3 text-left text-sm font-semibold text-neutral-900">After cleaning</th>
+                  <th class="px-4 py-3 text-left text-sm font-semibold text-neutral-900">Keyword candidates</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-200">
+                <tr>
+                  <td class="px-4 py-3 text-sm text-neutral-700">how to donate food to people in need</td>
+                  <td class="px-4 py-3 text-sm text-neutral-700">donate food to people in need</td>
+                  <td class="px-4 py-3 text-sm text-neutral-700">donate, donate food, food, food people, need, people, people need</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-sm text-neutral-700">where can i donate money for refugees 2025</td>
+                  <td class="px-4 py-3 text-sm text-neutral-700">donate money for refugees</td>
+                  <td class="px-4 py-3 text-sm text-neutral-700">donate, donate money, donate money for refugees, money, money refugees, refugee, refugees</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 text-sm text-neutral-700">what is the world food programme</td>
+                  <td class="px-4 py-3 text-sm text-neutral-700">world food programme</td>
+                  <td class="px-4 py-3 text-sm text-neutral-700">food, food programme, programme, world, world food, world food programme</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-2 text-sm text-neutral-600">Output of the production processor for example queries.</p>
+          <p class="mt-4">This step favors recall. The three queries above produced 20 candidates, and some of them carry no meaning on their own, such as "food people" or "money refugees". The relevancy checks later in the pipeline filter this noise.</p>
+        `,
+      },
+      {
+        title: 'Sentence Embeddings',
+        content: `
+          <p>Every text in the pipeline is mapped into one vector space with the <code>all-mpnet-base-v2</code> sentence-transformer model. The model produces 768-dimensional vectors and was trained with a contrastive objective on more than one billion sentence pairs, so texts with similar meaning end up close together even when they share no words. All vectors are L2-normalized, so the dot product of two vectors equals their cosine similarity, and a whole batch of keywords is scored with one matrix multiplication.</p>
+          <p class="mt-4">The pipeline uses this space in three places. It scores keyword candidates against the app, it picks the Google Trends categories closest to the app, and it ranks competitor apps by the similarity of their store descriptions. For a charity app, the closest of the 1,133 Trends categories were "Poverty &amp; Hunger" and "Charity &amp; Philanthropy".</p>
+          <p class="mt-4">The map below shows the space for 5,000 keywords mined for a charity app. Most keywords form clear topics around the app, such as donations, charity organizations, food aid, famine and volunteering. Two groups sit outside the app's domain: phones and devices ("iphone 16", "sim card") and news and general terms ("al jazeera news", "nobel peace prize 2025").</p>
+        `,
+        media: [
+          {
+            type: 'image',
+            src: '/projects/keyword-mining/embedding_map.png',
+            alt: 'Embedding map of a charity app\'s keywords',
+            caption: 'A t-SNE projection of 5,000 keywords, colored by the relevancy score from the next section. Topic labels come from k-means clusters on the full vectors, named after reading their keywords.',
+          },
+        ],
+      },
+      {
+        title: 'Adding App Context',
+        content: `
+          <p>A store description also covers features, payments and the company, and all of that text affects the description vector. Many search queries also share words with the app's topic while they come from another domain. To add context, an LLM writes two lists of about 30 terms for each app. For a charity app, the purpose list included "charity", "donation", "hunger relief" and "food aid". The negative list included "restaurant", "food delivery", "news", "social media" and "shopping". Each list is embedded as one text, which gives a purpose vector and a negative vector next to the description vector.</p>
+          <p class="mt-4">The score combines the three cosine similarities:</p>
+          <pre class="mt-4 p-4 bg-neutral-100 rounded-lg text-sm overflow-x-auto"><code>score = cos(keyword, description)
+      + 0.4 × cos(keyword, purpose)
+      − 0.6 × cos(keyword, negative)</code></pre>
+          <p class="mt-4">The score is min-max scaled to 0–100 within each batch, and keywords below 60 are dropped. The penalty has a higher weight than the boost to favor precision, because irrelevant keywords spend budget.</p>
+          <figure class="mt-4 rounded-xl overflow-hidden border border-neutral-200">
+            <img src="/projects/keyword-mining/context_rerank.png" alt="Relevancy scores of example keywords with and without context" class="w-full" />
+            <figcaption class="px-4 py-2 bg-neutral-50 text-sm text-neutral-600 text-center">Example keywords for a charity app. The score is each keyword's rank among 9,873 keywords for the app, scaled to 0–100.</figcaption>
+          </figure>
+          <p class="mt-4">The context moved keywords in the expected direction. With description similarity alone, "starbucks", "social media" and "technology news" scored between 66 and 74 for the charity app. They lie close to the negative vector, and context lowered their scores to between 4 and 22. Keywords that converted in campaigns lie close to the purpose vector and moved up: "uae zakat fund" rose from 40 to 68.</p>
+          <p class="mt-4">Context does not capture intent. "food bank news" and "global hunger index 2025" scored 100 with both methods. They match the topic and the domain, and their wording suggests a search for information without a plan to donate. Sentence embeddings measure what a phrase is about and carry little signal about why someone searches it. For this reason, an LLM reviews every keyword above the threshold. It reads the app description and judges, in batches of 20, whether each keyword is worth bidding on for this app.</p>
+          <p class="mt-4">For other languages, a multilingual model first drops weak candidates in the original language, so fewer keywords need translation before the English score.</p>
+        `,
+      },
+      {
+        title: 'Evaluation',
+        content: `
+          <p>I tested the score in two ways.</p>
+          <p class="mt-4"><strong>Keyword clusters.</strong> I grouped the 5,000 charity-app keywords into 10 clusters with k-means on the full vectors. I then compared each cluster's average score with the flags from a later review in Catchbase, where 14% of the keywords were marked as irrelevant. In the "Phones and devices" cluster, which has an average score of 5, the review flagged 73% of keywords. In the "Food aid and food banks" cluster, which has an average score of 80, it flagged 2%.</p>
+          <figure class="mt-4 rounded-xl overflow-hidden border border-neutral-200">
+            <img src="/projects/keyword-mining/cluster_flag_rate.png" alt="Share of flagged keywords by cluster" class="w-full" />
+            <figcaption class="px-4 py-2 bg-neutral-50 text-sm text-neutral-600 text-center">Each circle is one k-means cluster, and its size shows the number of keywords.</figcaption>
+          </figure>
+          <p class="mt-6"><strong>Conversion.</strong> I scored 2,047 search terms that users typed and that triggered ads for 9 apps. Apple's search matching produced these terms, so the relevancy model had no part in selecting them. I split each app's terms into five equal groups by score. Terms in the highest group converted from tap to install at <strong>82%</strong>, compared with <strong>45%</strong> in the lowest group. That is 1.8× higher, and 8 of the 9 apps showed the same direction. With the context terms, this ratio between the highest and lowest group rose from 1.67× to 1.83×. The Spearman correlation between score and conversion rate also improved in 7 of the 9 apps.</p>
+        `,
+        media: [
+          {
+            type: 'image',
+            src: '/projects/keyword-mining/conversion_by_score.png',
+            alt: 'Tap-to-install rate by relevancy score group',
+            caption: 'Search terms from English-speaking markets over 12 months, each with at least 5 taps and with brand terms removed. Together they have 575k taps and 412k installs.',
+          },
+        ],
+      },
+      {
+        title: 'Impact',
+        content: `
+          <p>The pipeline has mined 661k keyword records for 42 apps in 79 markets. Automations added 43k of these keywords to live Apple Ads campaigns. About 470k installs were attributed to those keywords, which is 61% of all installs in those campaigns.</p>
+        `,
+      },
+      {
+        title: 'Limitations',
+        content: `
+          <ul class="list-disc pl-6 space-y-2">
+            <li>Tap-to-install rate also depends on bids, ad position and the store listing, so the evaluation shows an association. The install figure counts installs attributed to mined keywords. Measuring incremental installs would need a holdout test.</li>
+            <li>Min-max scaling makes each score relative to its batch, so the same keyword can get a different score in another batch.</li>
+            <li>The multilingual pre-filter and the English model agree only moderately, with a Spearman correlation of 0.29 to 0.60 across 6 apps. The pre-filter therefore drops some keywords that the English model would keep.</li>
+          </ul>
+        `,
+      },
+    ],
+    links: {},
+  },
 };
 
 /**
